@@ -11,6 +11,21 @@ return {
     -- 不要懒加载：blink 加载时会通过 vim.lsp.config('*') 注入 LSP capabilities，
     -- 如果等到 InsertEnter 才加载，先启动的 LSP client 就拿不到 snippet / resolve 能力了
     lazy = false,
+    config = function(_, opts)
+        local blink = require("blink.cmp")
+        blink.setup(opts)
+
+        -- 关闭 LSP 的 snippet 能力：补全函数时服务器只返回函数名，不再预填参数占位符
+        vim.lsp.config("*", {
+            capabilities = blink.get_lsp_capabilities({
+                textDocument = {
+                    completion = {
+                        completionItem = { snippetSupport = false },
+                    },
+                },
+            }),
+        })
+    end,
     opts = {
         -- 默认会从 GitHub Releases 下载预编译 fuzzy 二进制（不需要 cargo）
         -- 下载失败会静默回退 Lua 实现，功能一样、只是大项目里稍慢

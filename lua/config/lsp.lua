@@ -184,3 +184,17 @@ vim.lsp.config("asm_lsp", {
     filetypes = { "asm", "nasm", "vmasm" },
 })
 vim.lsp.enable("asm_lsp")
+
+-- CMake：neocmakelsp（mason 安装）
+-- 它和 cssls/html 一样，只有 snippetSupport 打开时才给补全，
+-- 而全局能力里已经被我们关掉了，所以这里单独给它开回来
+vim.lsp.config("neocmake", {
+    capabilities = {
+        textDocument = {
+            completion = {
+                completionItem = { snippetSupport = true },
+            },
+        },
+    },
+})
+vim.lsp.enable("neocmake")
